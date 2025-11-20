@@ -1,7 +1,6 @@
 # uml2semantics – Wiki Home
 
-Welcome to the **uml2semantics** project wiki.  
-This documentation explains how UML-style TSV sheets are transformed into a complete **OWL 2 ontology**.
+Welcome to the **uml2semantics** project wiki.
 
 ```mermaid
 graph TD
