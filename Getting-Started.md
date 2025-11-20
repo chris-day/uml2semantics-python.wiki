@@ -8,7 +8,7 @@ The basic workflow is:
 
 1. Define your model in TSV files (classes, attributes, datatypes, enumerations, annotations).  
 2. Run the CLI with those TSV files.  
-3. Load the generated ontology into Protégé or another OWL tool.
+3. Load the generated ontology into Protege or another OWL tool.
 
 ---
 
@@ -36,6 +36,8 @@ pip install .
 uml2semantics   -c examples/Classes.tsv   -a examples/Attributes.tsv   --datatypes examples/Datatypes.tsv   -e examples/Enumerations.tsv   -n examples/EnumerationNamedValues.tsv   --annotation-properties examples/AnnotationProperties.tsv   --annotations examples/Annotations.tsv   -o out.ttl   -p "iso:http://iso20022.example/ontology#,rdfs:http://www.w3.org/2000/01/rdf-schema#,skos:http://www.w3.org/2004/02/skos/core#"   -i "http://iso20022.example/ontology"
 ```
 
+This will generate `out.ttl` as a Turtle OWL 2 ontology.
+
 ---
 
 ## Output Formats
@@ -46,3 +48,11 @@ The output format is inferred from the `-o/--output` extension:
 - `.owl` or `.rdf` → RDF/XML (`xml`)  
 - `.jsonld` or `.json` → JSON-LD (`json-ld`)  
 - `.nt` → N-Triples (`nt`)  
+
+---
+
+## Next Steps
+
+- Read [[TSV-Specification]] for the precise TSV structure.  
+- Explore [[Examples]] for concrete ISO-style patterns.  
+- Use [[Choice-Patterns]] and [[Datatypes-and-Facets]] when modelling new messages.
