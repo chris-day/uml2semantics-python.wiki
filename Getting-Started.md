@@ -1,11 +1,12 @@
 # Getting Started
 
-Basic installation and minimal CLI example.
+This guide introduces installation, setup, directory layout, minimal examples, and ontology inspection.
 
-```bash
-pip install .
-```
+## Installation
+Steps for installing from source or wheel.
 
-```bash
-uml2semantics -c Classes.tsv -a Attributes.tsv -o out.ttl -i http://example.org/ns
-```
+## Minimal Example
+Example command generating a simple ontology.
+
+## Inspecting Output
+How to open the generated ontology in Protege.

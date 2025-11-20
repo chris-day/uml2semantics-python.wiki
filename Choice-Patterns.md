@@ -1,11 +1,17 @@
 # Choice Patterns
 
-ISO-style XOR patterns.
+ISO-style XOR modelling.
+
+## Semantics
+ChoiceOf defines union membership; exclusive choice generates disjointness.
+
+## Example
+Comprehensive explanation of patterns.
 
 ```mermaid
 graph TD
-  C[PartyIdChoice] --> L[PartyIdentificationLEI]
-  C[PartyIdChoice] --> B[PartyIdentificationBIC]
-  L -. disjointWith .-> C
-  B -. disjointWith .-> C
+  C[Choice] --> A[AltA]
+  C --> B[AltB]
+  A -. disjoint .-> C
+  B -. disjoint .-> C
 ```

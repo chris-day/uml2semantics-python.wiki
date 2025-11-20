@@ -1,11 +1,12 @@
 # Architecture
 
+System internals, modular design, translation pipeline.
+
 ```mermaid
 graph TD
-  C[Classes TSV] --> CLI[uml2semantics CLI]
-  A[Attributes TSV] --> CLI
-  D[Datatypes TSV] --> CLI
-  E[Enumerations TSV] --> CLI
-  AN[Annotations TSV] --> CLI
-  CLI --> OWL[OWL Ontology Output]
+  C[Classes] --> CLI[CLI]
+  A[Attributes] --> CLI
+  D[Datatypes] --> CLI
+  E[Enumerations] --> CLI
+  CLI --> O[Ontology]
 ```

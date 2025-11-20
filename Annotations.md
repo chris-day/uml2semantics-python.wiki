@@ -1,10 +1,15 @@
 # Annotations
 
-Annotation properties and assertions.
+Detailed documentation of annotation property creation and assertion rules.
+
+## AnnotationProperties.tsv
+Defines annotation IRI vocabulary.
+
+## Annotations.tsv
+Applies annotations to ontology elements.
 
 ```mermaid
 graph LR
-  AP[AnnotationProperties TSV] --> P[AnnotationProperty]
-  AN[Annotations TSV] --> AX[Annotation Assertions]
-  AX --> T[Targets]
+  AP[AnnotationProperties] --> P[Property]
+  AN[Annotations] --> AX[Assertions]
 ```
