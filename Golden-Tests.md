@@ -1,3 +1,3 @@
 # Golden Tests
 
-Golden reference ontology testing with deterministic output checking.
+Golden test methodology.

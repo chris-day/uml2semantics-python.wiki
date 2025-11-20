@@ -1,3 +1,11 @@
 # Getting Started
 
-Complete introduction, installation steps, minimal CLI examples and output formats.
+Basic installation and minimal CLI example.
+
+```bash
+pip install .
+```
+
+```bash
+uml2semantics -c Classes.tsv -a Attributes.tsv -o out.ttl -i http://example.org/ns
+```

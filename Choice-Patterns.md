@@ -1,3 +1,11 @@
 # Choice Patterns
 
-ISO-style XOR modelling for UML Choice constructs with union + disjoint OWL patterns.
+ISO-style XOR patterns.
+
+```mermaid
+graph TD
+  C[PartyIdChoice] --> L[PartyIdentificationLEI]
+  C[PartyIdChoice] --> B[PartyIdentificationBIC]
+  L -. disjointWith .-> C
+  B -. disjointWith .-> C
+```

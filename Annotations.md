@@ -1,3 +1,10 @@
 # Annotations
 
-Annotation properties and annotation assertions for governance metadata.
+Annotation properties and assertions.
+
+```mermaid
+graph LR
+  AP[AnnotationProperties TSV] --> P[AnnotationProperty]
+  AN[Annotations TSV] --> AX[Annotation Assertions]
+  AX --> T[Targets]
+```

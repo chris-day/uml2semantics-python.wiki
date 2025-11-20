@@ -1,3 +1,12 @@
 # Enumerations
 
-Enumeration classes and individuals such as ISO 4217 currency codes.
+Enumeration classes and individuals.
+
+```mermaid
+graph TD
+  CC[CurrencyCode] --> GBP[GBP]
+  CC --> EUR[EUR]
+  CC --> USD[USD]
+  CC --> JPY[JPY]
+  CC --> CHF[CHF]
+```
