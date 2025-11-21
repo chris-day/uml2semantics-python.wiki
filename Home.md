@@ -1,25 +1,22 @@
-# Home
+# uml2semantics – Wiki Home
 
-Comprehensive overview of uml2semantics, its goals, architecture, workflows, and modelling philosophy.
-
-## Purpose
-This project transforms UML-style TSV inputs into OWL 2 ontologies with deterministic structure.
-
-## Contents
-- Getting Started
-- TSV Specification
-- Choice Patterns
-- Datatypes and Facets
-- Enumerations
-- Annotations
-- CLI Usage
-- Architecture
-- Examples
-- Golden Tests
+Welcome to the **uml2semantics** project wiki.
 
 ```mermaid
 graph TD
   A[TSV Inputs] --> B[uml2semantics CLI]
-  B --> C[OWL Ontology]
-  B --> D[Reasoner Tools]
+  B --> C[OWL 2 Ontology]
+  B --> D[Reasoner and tools such as Protege and SHACL]
 ```
+
+## Wiki Contents
+- [[Getting-Started]]
+- [[TSV-Specification]]
+- [[Choice-Patterns]]
+- [[Datatypes-and-Facets]]
+- [[Enumerations]]
+- [[Annotations]]
+- [[CLI-Usage]]
+- [[Architecture]]
+- [[Examples]]
+- [[Golden-Tests]]
