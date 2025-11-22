@@ -120,6 +120,18 @@ Defines reusable datatype restrictions.
 ## 4.2 Facet Columns
 Same as in Attributes.tsv.
 
+| Facet Column | Description |
+|--------------|-------------|
+| **Pattern** | regex string (must be XML Schema compliant) |
+| **MinLength** | minimum string length |
+| **MaxLength** | maximum string length |
+| **MinInclusive** | minimum numeric value |
+| **MaxInclusive** | maximum numeric value |
+| **MinExclusive** | exclusive numeric lower bound |
+| **MaxExclusive** | exclusive numeric upper bound |
+| **TotalDigits** | total digits allowed |
+| **FractionDigits** | decimal fractional digits |
+
 ### Example
 
 ```
