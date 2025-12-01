@@ -45,30 +45,42 @@ Path to Annotations.tsv.
 
 ## 4. Namespace and Prefix Parameters
 
-### -p, --prefix
-Declare one or more prefixes using comma-separated syntax:
+### --prefixes / --prefix
+Declare one or more prefixes using comma- or semicolon-separated syntax. Each entry may use `=` or `:` between prefix and IRI:
 ```
-iso:http://example/ns#,rdfs:http://www.w3.org/2000/01/rdf-schema#
+--prefixes "iso=http://example/ns#;rdfs=http://www.w3.org/2000/01/rdf-schema#"
+--prefix "iso:http://example/ns#,rdfs:http://www.w3.org/2000/01/rdf-schema#"
 ```
+
+### --profile
+Mapping profile to apply (`generic` or `iso20022`). Current behavior is a no-op placeholder; mapping is driven by TSV content.
 
 ---
 
 ## 5. Diagnostic and Behaviour Flags
-
 ### --strict
-Enable strict validation (missing entities, malformed datatypes, unresolved ChoiceOf).
+Promote validation warnings to errors.
 
-### --ignore-missing
-Continue even if referenced entities do not exist.
+### --no-validate / --validate
+Toggle structural validation (default is enabled).
 
-### --debug-tsv
-Print TSV parsing debug messages.
+### --log-level
+Set logging verbosity (`ERROR`, `WARNING`, `INFO`, `DEBUG`).
 
-### --debug-iri
-Print all minted IRIs.
+### --dry-run
+Build the ontology graph without writing a file.
 
-### --validate
-Validate ontology structure without running full conversion.
+### --format
+Serialisation format (`rdfxml`, `turtle`, `owlxml`).
+
+### --xml-base
+Set `xml:base` when writing RDF/XML.
+
+### --imports / --no-imports
+Add `owl:imports` axioms or suppress automatic imports.
+
+### --version
+Print the tool version and exit.
 
 ---
 
@@ -91,12 +103,7 @@ uml2semantics -c C.tsv -a A.tsv --datatypes D.tsv --debug-tsv --debug-iri -o deb
 
 ### Example: Validation Only
 ```
-uml2semantics -c C.tsv -a A.tsv --datatypes D.tsv --validate -o val.ttl -i http://validation/ns
-```
-
-### Example: Ignore missing references
-```
-uml2semantics -c DraftClasses.tsv -a DraftAttributes.tsv --ignore-missing -o draft.ttl -i http://draft/ns
+uml2semantics -c C.tsv -a A.tsv --datatypes D.tsv --validate -o val.ttl -i http://validation/ns --dry-run
 ```
 
 ---
@@ -114,10 +121,13 @@ uml2semantics -c DraftClasses.tsv -a DraftAttributes.tsv --ignore-missing -o dra
 | --annotations | Annotations.tsv |
 | -o | Output ontology file |
 | -i | Base ontology IRI |
-| -p | Prefixes |
+| --prefix / --prefixes | Prefix declarations |
+| --profile | Mapping profile (generic/iso20022) |
+| --imports / --no-imports | Imports control |
+| --format | Output format |
+| --xml-base | RDF/XML base |
 | --strict | Strict validation |
-| --ignore-missing | Allow absent references |
-| --debug-tsv | TSV debug logging |
-| --debug-iri | IRI debug logging |
-| --validate | Validate only |
-
+| --validate / --no-validate | Toggle validation |
+| --log-level | Logging verbosity |
+| --dry-run | Build without writing |
+| --version | Print version |
