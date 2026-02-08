@@ -127,6 +127,7 @@ This enforces a strict lexical structure such as `2024-09`.
 # 7. Inline Facets in Attributes.tsv
 
 Inline facets allow constraints to be specified directly in the attribute definition without creating a named datatype.
+These inline restrictions are only emitted when the attribute range is an **XSD primitive** (e.g. `xsd:string`).
 
 ### Attributes.tsv Example
 
@@ -159,21 +160,14 @@ DataProperty: OwnerId
 
 # 9. Combining Named Datatypes & Inline Facets
 
-If both a named datatype **and** inline facets are present:
-
-- inline facets **override**
-- the attribute-level specification wins
-- the named datatype still exists and can be reused elsewhere
+If an attribute targets a **named datatype** (from `Datatypes.tsv`), any inline
+facet columns on that attribute are **ignored**. Inline facets only apply when
+the attribute range is an `xsd:` primitive.
 
 Example:
 
-If `LEI20` is defined, but attribute overrides:
-
-```
-MinLength=18
-```
-
-Then the attribute uses a custom 18-character restriction.
+If you need an attribute-specific restriction, point the attribute at an
+`xsd:` primitive and use inline facets, or create a separate named datatype.
 
 ---
 
@@ -223,10 +217,17 @@ graph TD
 
 ---
 
-# 13. Navigation
+# 13. Errors You Might See
+
+- Named datatypes with facet columns **must** specify `BaseDatatype`.
+  If facets are present and `BaseDatatype` is empty, the converter raises an error
+  instead of defaulting to `xsd:string`.
+
+---
+
+# 14. Navigation
 
 - Return to [[TSV-Specification]]  
 - Go to [[Choice-Patterns]]  
 - Go to [[CLI-Usage]]  
 - Back to [[Home]]
-

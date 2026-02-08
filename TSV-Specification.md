@@ -8,17 +8,18 @@ All files must be UTF-8 encoded, tab‑separated, and include headers.
 
 # 1. Overview of the TSV Ecosystem
 
-uml2semantics processes the following TSV files, in this order:
+uml2semantics loads the following TSV files:
 
 1. **Classes.tsv**  
-2. **Attributes.tsv**  
-3. **Datatypes.tsv** *(optional)*  
-4. **Enumerations.tsv** *(optional)*  
-5. **EnumerationNamedValues.tsv** *(optional)*  
+2. **Enumerations.tsv** *(optional)*  
+3. **EnumerationNamedValues.tsv** *(optional)*  
+4. **Datatypes.tsv** *(optional)*  
+5. **Attributes.tsv**  
 6. **AnnotationProperties.tsv** *(optional)*  
 7. **Annotations.tsv** *(optional)*  
 
-The processing order matters because classes and datatypes must exist before attributes and annotations can reference them.
+Resolution and validation happen during ontology build; classes, datatypes, and
+enumerations must exist before attributes and annotations can reference them.
 
 ---
 
@@ -34,7 +35,7 @@ Defines all OWL classes in the model, including inheritance and exclusive choice
 | **Name** | Human-readable class label |
 | **ParentNames** | Pipe-separated list of superclasses; empty means `owl:Thing` |
 | **Definition** | Optional natural language description |
-| **ChoiceOf** | Pipe-separated list of alternative classes (for ISO-style choices) |
+| **ChoiceOf** | Pipe-separated list of alternative class tokens or attribute tokens |
 | **ChoiceSemantics** | Allowed values: `exclusive`, `inclusive`, or blank |
 
 ## 2.2 Choice Logic Interpretation
@@ -43,8 +44,7 @@ Defines all OWL classes in the model, including inheritance and exclusive choice
 
 - `ChoiceClass ⊑ ChoiceOptionA ⊔ ChoiceOptionB ⊔ ...`
 - If `ChoiceSemantics = exclusive`:
-  - Each member is **disjoint** with the choice class
-  - Members may also be disjoint with one another
+  - The choice class and members are **pairwise disjoint** (via `owl:AllDisjointClasses`)
 - If `ChoiceSemantics` is empty:
   - No exclusivity constraints are applied
 
@@ -228,13 +228,18 @@ iso:Account  rdfs:label  "Account Details"  en  xsd:string
 
 ---
 
-# 9. Validation Rules
+# 9. Validation Rules (Implemented)
 
-- CURIE prefixes must match prefixes provided by `-p` option.  
-- Missing referenced classes or datatypes trigger errors unless `--ignore-missing` is supplied.  
-- Facet ranges must be numerically valid.  
-- Pattern must be a valid XML Schema regular expression.  
-- XPath-style character classes must be escaped properly.
+- Missing or duplicate identifiers (CURIE/Name) for classes, enumerations,
+  datatypes, attributes, and annotation properties raise errors.  
+- Attribute multiplicities must be non-negative and consistent (min ≤ max).  
+- Attribute types must resolve to a class, enumeration, named datatype, or
+  `xsd:` primitive.  
+- Prefixes used in CURIEs must be declared; missing prefixes are logged as warnings.  
+- Choice members that do not resolve to a class or attribute are logged as warnings.  
+
+Additional constraints (e.g. regex validity, numeric facet ranges) are
+recommended but are not currently enforced by the converter.
 
 ---
 

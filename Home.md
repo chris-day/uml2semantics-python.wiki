@@ -19,4 +19,5 @@ graph TD
 - [[CLI-Usage]]
 - [[Architecture]]
 - [[Examples]]
+- [[Troubleshooting]]
 - [[Golden-Tests]]

@@ -4,19 +4,16 @@ This section documents **every CLI parameter**, usage patterns, validation modes
 
 ## 1. Required Parameters
 
-### -c, --classes
-Path to Classes.tsv.  
-Defines classes, inheritance, definitions and Choice patterns.
-
-### -a, --attributes
-Path to Attributes.tsv.  
-Defines datatype and object properties, multiplicities and facets.
-
-### -o, --output
-Output ontology file. Format inferred from extension.
-
 ### -i, --ontology-iri
 Base IRI of the ontology.
+
+### At least one input TSV
+Provide at least one of:
+`--classes`, `--attributes`, `--enumerations`, `--enum-values`,
+`--datatypes`, `--annotation-properties`, `--annotations`.
+
+### -o, --output
+Output ontology file. Required unless `--dry-run` is set.
 
 ---
 
@@ -71,7 +68,7 @@ Set logging verbosity (`ERROR`, `WARNING`, `INFO`, `DEBUG`).
 Build the ontology graph without writing a file.
 
 ### --format
-Serialisation format (`rdfxml`, `turtle`, `owlxml`).
+Serialisation format (`rdfxml`, `turtle`, `nt`, `jsonld`, `trig`, `n3`).
 
 ### --xml-base
 Set `xml:base` when writing RDF/XML.
@@ -94,11 +91,6 @@ uml2semantics -c Classes.tsv -a Attributes.tsv -o out.ttl -i http://example.org/
 ### Example: Complete ISO-style model
 ```
 uml2semantics   -c tsv/Classes.tsv   -a tsv/Attributes.tsv   --datatypes tsv/Datatypes.tsv   -e tsv/Enumerations.tsv   -n tsv/EnumerationNamedValues.tsv   --annotation-properties tsv/AnnotationProperties.tsv   --annotations tsv/Annotations.tsv   -o build/iso-model.ttl   -p "iso:http://iso20022.example/ontology#,rdfs:http://www.w3.org/2000/01/rdf-schema#"   -i http://iso20022.example/ontology
-```
-
-### Example: Debugging
-```
-uml2semantics -c C.tsv -a A.tsv --datatypes D.tsv --debug-tsv --debug-iri -o debug.ttl -i http://debug/ns
 ```
 
 ### Example: Validation Only

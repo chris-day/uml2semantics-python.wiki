@@ -30,7 +30,7 @@ Choice logic is sourced from **Classes.tsv**:
 
 | Column | Meaning |
 |--------|---------|
-| **ChoiceOf** | Pipe-separated list of alternative classes |
+| **ChoiceOf** | Pipe-separated list of alternative class tokens or attribute tokens |
 | **ChoiceSemantics** | `exclusive`, `inclusive`, or empty |
 
 Example:
@@ -47,12 +47,11 @@ iso:PartyIdChoice  PartyIdChoice      Identification   LEIId|BICId|ProprietaryId
 Exclusive OR means:
 
 - **Exactly one** of the alternative structures is permitted at runtime.
-- The choice class is equivalent to the union of the members.
-- Each alternative is **disjoint** with the choice class.
-- Alternatives **may be disjoint with each other** (depending on modelling needs).
+- The choice class is a **subclass** of the union of the members.
+- All members are **pairwise disjoint** with each other and with the choice class.
 
-uml2semantics enforces the safe minimal set:
-*each member is disjoint with the choice container*.
+uml2semantics emits an `owl:AllDisjointClasses` set containing the choice class
+and all choice members.
 
 ## 3.1 OWL Semantics
 
@@ -60,9 +59,7 @@ Mathematically:
 
 ```
 Choice ⊑ (A ⊔ B ⊔ C)
-Choice ⊓ A ⊑ ⊥
-Choice ⊓ B ⊑ ⊥
-Choice ⊓ C ⊑ ⊥
+AllDisjointClasses( Choice A B C )
 ```
 
 ## 3.2 Manchester OWL Syntax
@@ -71,9 +68,7 @@ Choice ⊓ C ⊑ ⊥
 Class: PartyIdChoice
     SubClassOf: LEIId or BICId or ProprietaryId
 
-DisjointClasses: PartyIdChoice, LEIId
-DisjointClasses: PartyIdChoice, BICId
-DisjointClasses: PartyIdChoice, ProprietaryId
+DisjointClasses: PartyIdChoice, LEIId, BICId, ProprietaryId
 ```
 
 This ensures:
@@ -90,7 +85,7 @@ When `ChoiceSemantics` is set to **inclusive**, the alternatives express:
 
 uml2semantics interprets this as:
 
-- The choice class is equivalent to the union of alternatives.
+- The choice class is a **subclass** of the union of alternatives.
 - **No disjointness statements are generated**.
 - The model permits overlapping membership.
 
@@ -214,10 +209,7 @@ Class: PartyIdentifierChoice
 
 DisjointClasses:
     PartyIdentifierChoice,
-    LEIId
-
-DisjointClasses:
-    PartyIdentifierChoice,
+    LEIId,
     BICId
 ```
 
@@ -232,27 +224,38 @@ iso:PtyIdChoice   PartyIdentificationChoice   Party    Identification   LEIId|BI
 
 The generator will emit:
 
-- union axioms  
-- disjointness axioms  
+- union axiom (as `rdfs:subClassOf` a union class)  
+- `owl:AllDisjointClasses` for exclusive semantics  
 - optional class annotations  
 - standard prefix‑based IRIs  
 
 ---
 
-# 11. Best Practices
+# 11. Attribute Tokens as Choice Members
+
+`ChoiceOf` members can also refer to attribute tokens (attribute Name or CURIE)
+belonging to the choice class. In that case, the choice member is the **attribute
+restriction** generated for that attribute, and the union is a union of
+restriction nodes rather than only classes.
+
+If a `ChoiceOf` member cannot be resolved to a class or an attribute on the
+choice class, the converter logs a warning and skips that member.
+
+---
+
+# 12. Best Practices
 
 - Always declare `exclusive` when mutually-exclusive business rules apply.  
 - Leave `ChoiceSemantics` blank when inclusivity is intended.  
-- Ensure all ChoiceOf members appear in Classes.tsv.  
+- Ensure all ChoiceOf members appear as class tokens or attribute tokens on the choice class.  
 - Avoid deep nested choice constructs unless necessary.  
 - Keep alternative class definitions disjoint when conceptually meaningful.  
 
 ---
 
-# 12. Navigation
+# 13. Navigation
 
 - Return to [[TSV-Specification]]  
 - Go to [[Datatypes-and-Facets]]  
 - Go to [[CLI-Usage]]  
 - Back to [[Home]]
-

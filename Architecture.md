@@ -13,7 +13,7 @@ At a high level, `uml2semantics` implements a **layered pipeline**:
 1. **Input Layer** – TSV readers parse model definitions from text files.  
 2. **Semantic Model Layer** – in memory structures representing classes, properties, datatypes, enumerations, annotations.  
 3. **Converter Core** – applies deterministic mapping rules to build an OWL 2 graph.  
-4. **Output Layer** – serialises the graph to Turtle, RDF XML, JSON LD or N Triples.  
+4. **Output Layer** – serialises the graph to Turtle, RDF/XML, JSON-LD, N-Triples, TriG, or N3.  
 5. **CLI Layer** – exposes the converter as a command line tool with validation and diagnostics.  
 6. **Examples and Tests** – ensure reproducible example models and golden outputs.
 
@@ -35,7 +35,7 @@ graph TD
 The TSV readers are responsible for:
 
 - Reading UTF 8 tab separated files.  
-- Validating headers and mandatory columns.  
+- Validating mandatory fields where required (e.g., class and attribute names).  
 - Normalising rows into internal structures.  
 - Handling optional files gracefully when not provided.  
 
@@ -185,23 +185,19 @@ The architecture supports several layers of validation:
 
 ## 4.1 TSV Level Validation
 
-- Required headers present.  
-- Mandatory columns not empty.  
-- Rows have consistent number of fields.  
+- Required fields enforced for classes, attributes, and enumerations.  
+- Basic parsing of multiplicities and numeric facet columns.  
 
 ## 4.2 Semantic Model Validation
 
-- Referenced classes exist for parents and choice members.  
-- Datatype references align with known XSD types or named datatypes.  
-- Enumeration references exist in enumerations TSV.  
-- Annotation property references resolve to AnnotationProperties.tsv.  
+- Duplicate or missing identifiers are rejected.  
+- Attribute types must resolve to classes, enumerations, named datatypes, or `xsd:` primitives.  
+- Cardinality constraints must be consistent.  
+- Missing prefixes and unresolved choice members are reported as warnings.  
 
 ## 4.3 Ontology Level Validation
 
-- No duplicate IRIs.  
-- No conflicting datatype facets.  
-- No malformed cardinality constraints.  
-- Optional additional checks when `--strict` or `--validate` are used.
+- Optional stricter behavior (`--strict`) promotes validation warnings to errors.
 
 Errors are typically raised as exceptions, which are caught in the CLI, printed with context, and cause a non zero exit code.
 
@@ -278,4 +274,3 @@ This mapping keeps responsibilities clear and supports modular extension.
 - Go to [[TSV-Specification]] for detailed TSV schemas  
 - Go to [[CLI-Usage]] for full command line options  
 - Go to [[Examples]] for end to end sample models
-
